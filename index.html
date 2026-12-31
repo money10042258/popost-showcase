@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Popost 展示站 — 爆款重製工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f6; --panel:#ffffff; --panel2:#ececf1; --ink:#17141c; --muted:#5d5869;
+  --line:#dddbe4; --coral:#ff4d5e; --coral-ink:#d92b3d; --violet:#6c4cf1; --teal:#0a9d8a;
+  --amber-bg:#fff3d6; --amber-line:#e8b93e; --amber-ink:#6b4e00;
+  --code-bg:#17141c; --code-ink:#e8e6f5; --shadow:0 10px 30px rgba(23,20,28,.10);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121016; --panel:#1c1923; --panel2:#262231; --ink:#f2f0f8; --muted:#aaa4bc;
+    --line:#353043; --coral:#ff6373; --coral-ink:#ff8a96; --violet:#9a83ff; --teal:#2fd4bc;
+    --amber-bg:#33290f; --amber-line:#8a6d1c; --amber-ink:#ffd97a;
+    --code-bg:#0b0a0f; --code-ink:#e8e6f5; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+input,select,textarea{min-height:40px}
+a{color:var(--violet)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+.banner{background:var(--amber-bg);border-bottom:2px solid var(--amber-line);color:var(--amber-ink);
+  padding:10px 16px;font-size:.88rem;text-align:center;font-weight:500}
+.banner b{font-weight:900}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;padding:34px 0 8px}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.15;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
+.hero h1 .hl{color:var(--coral-ink)}
+.hero p.lead{color:var(--muted);font-size:1.05rem;margin:0 0 18px;max-width:34em}
+.platforms{display:flex;flex-wrap:wrap;gap:6px}
+.platforms span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700}
+.hero-stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
+.hero-stats div b{font-family:Archivo,sans-serif;font-size:1.5rem;display:block;line-height:1.1}
+.hero-stats div span{color:var(--muted);font-size:.82rem}
+.phone{justify-self:center;width:min(280px,80vw);aspect-ratio:9/16;border-radius:34px;background:#17141c;padding:12px;box-shadow:var(--shadow);transform:rotate(2deg)}
+.phone-screen{height:100%;border-radius:24px;overflow:hidden;position:relative;color:#fff;
+  background:linear-gradient(160deg,#6c4cf1,#ff4d5e 70%,#ff9a3d);padding:20px 16px;display:flex;flex-direction:column}
+.phone-screen .tag{align-self:flex-start;background:rgba(0,0,0,.35);border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700}
+.phone-screen h3{font-size:1.55rem;line-height:1.25;margin:auto 0 8px;font-weight:900;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.phone-screen p{margin:0;font-size:.88rem;opacity:.95}
+.phone-screen .bar{height:4px;background:rgba(255,255,255,.35);border-radius:2px;margin-top:16px;overflow:hidden}
+.phone-screen .bar i{display:block;height:100%;width:38%;background:#fff;border-radius:2px}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs a{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+nav.tabs a:hover{border-color:var(--coral);color:var(--coral-ink)}
+section{margin-top:34px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .no{font-family:Archivo,sans-serif;font-weight:900;color:var(--coral-ink);font-size:1rem}
+.sec-head h2{margin:0;font-size:1.45rem;font-weight:900}
+.sec-sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:14px 0 5px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=url],input[type=password],input[type=number],input[type=search],select,textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+textarea{resize:vertical;min-height:64px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:1px}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-weight:900;font-size:1rem}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:.9rem;padding:8px 14px}
+.btn.small{padding:6px 12px;font-size:.85rem;border-radius:9px;min-height:36px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.detect{margin-top:8px;font-size:.9rem;font-weight:700;min-height:1.5em}
+.detect .ok{color:var(--teal)} .detect .bad{color:var(--coral-ink)}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.samples button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.8rem;min-height:32px}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-toggle button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-weight:900}
+.mode-toggle button[aria-pressed=true]{border-color:var(--coral);color:var(--coral-ink);background:var(--panel)}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.type-grid button{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 11px}
+.type-grid button b{display:block;font-size:.95rem}
+.type-grid button span{color:var(--muted);font-size:.78rem;line-height:1.35;display:block}
+.type-grid button[aria-pressed=true]{border-color:var(--violet);background:var(--panel);box-shadow:inset 0 0 0 1px var(--violet)}
+pre.out{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px;white-space:pre-wrap;
+  word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.65;margin:0;max-height:340px;overflow:auto}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px}
+.out-head:first-child{margin-top:0}
+.out-head b{font-size:.92rem}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;
+  font-weight:700;font-size:.9rem;transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* analysis */
+.analysis{margin-top:16px}
+.meter{display:grid;grid-template-columns:74px minmax(0,1fr) 40px;gap:10px;align-items:center;margin:7px 0;font-size:.88rem}
+.meter .track{height:9px;background:var(--panel2);border-radius:5px;overflow:hidden}
+.meter .fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--coral));border-radius:5px;transition:width .5s}
+.meter b{font-family:Archivo,sans-serif;text-align:right}
+.analysis ul{margin:10px 0 0;padding-left:1.2em;color:var(--muted);font-size:.92rem}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.76rem;font-weight:900;vertical-align:middle}
+.pill.mock{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line)}
+.pill.done{background:rgba(10,157,138,.15);color:var(--teal);border:1px solid var(--teal)}
+.pill.sub{background:rgba(108,76,241,.13);color:var(--violet);border:1px solid var(--violet)}
+.pill.blocked{background:rgba(255,77,94,.12);color:var(--coral-ink);border:1px solid var(--coral)}
+/* canvas editor */
+.editor-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px}
+.slide-preview{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;color:#fff;box-shadow:var(--shadow)}
+.slide-preview .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide-preview .layer{position:absolute;left:22px;right:22px}
+.slide-preview .ly-badge{top:20px;right:auto;background:rgba(0,0,0,.4);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.82rem}
+.slide-preview .ly-title{top:34%;font-weight:900;line-height:1.25;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.slide-preview .ly-body{bottom:52px;font-size:1rem;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.slide-preview .ly-foot{bottom:18px;font-size:.78rem;opacity:.9;display:flex;justify-content:space-between}
+.slide-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.slide-list button{border:2px solid var(--line);border-radius:10px;background:var(--panel);padding:6px 12px;font-weight:700;min-height:38px}
+.slide-list button[aria-pressed=true]{border-color:var(--coral);color:var(--coral-ink)}
+.ctrl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--coral);min-height:36px}
+.layer-list{list-style:none;margin:6px 0 0;padding:0}
+.layer-list li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:6px 10px;margin-bottom:6px;font-size:.9rem;font-weight:700}
+.layer-list li span{flex:1}
+.icon-btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-width:36px;min-height:36px;font-weight:900}
+/* studio */
+.studio-preview{position:relative;background:#100e14;border-radius:14px;color:#fff;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 20px;min-height:250px}
+.studio-preview.ratio916{aspect-ratio:9/16;max-width:300px;margin:0 auto;min-height:0}
+.studio-preview .clip-type{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 11px;font-size:.76rem;font-weight:700}
+.studio-preview .clip-time{position:absolute;top:14px;right:14px;font-family:"JetBrains Mono",monospace;font-size:.8rem;opacity:.85}
+.studio-preview h3{font-size:clamp(1.3rem,4vw,2rem);margin:0 0 10px;font-weight:900;line-height:1.3;max-width:18em}
+.studio-preview .subtitle{background:rgba(0,0,0,.55);border-radius:8px;padding:5px 14px;font-size:1rem}
+.playbar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:12px 0 4px}
+.playbar i{display:block;height:100%;width:0;background:var(--coral);transition:width .15s linear}
+.timeline{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+.timeline button{border:2px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 6px;
+  font-size:.78rem;font-weight:700;line-height:1.35;min-width:84px;flex:1 1 84px}
+.timeline button small{display:block;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.timeline button[aria-pressed=true]{border-color:var(--coral);background:var(--panel);color:var(--coral-ink)}
+.timeline button.playing{border-color:var(--teal)}
+/* templates */
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.tpl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tpl .thumb{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:900;font-size:1.02rem;line-height:1.3;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.tpl .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tpl .body p{margin:0;color:var(--muted);font-size:.85rem;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.87rem;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* inspirations / assets */
+.inspo-list{list-style:none;margin:0;padding:0}
+.inspo-list li{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;margin-bottom:8px;flex-wrap:wrap}
+.inspo-list .meta{flex:1;min-width:160px}
+.inspo-list .meta b{display:block;font-size:.92rem}
+.inspo-list .meta span{color:var(--muted);font-size:.8rem;word-break:break-all}
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.asset-grid figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.asset-grid img,.asset-grid video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
+.asset-grid figcaption{padding:7px 10px;font-size:.78rem;color:var(--muted);word-break:break-all}
+.empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;font-size:.92rem}
+/* export / coverage */
+.export-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.export-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.export-card h3{margin:0 0 6px;font-size:1.02rem}
+.export-card p{margin:0 0 12px;color:var(--muted);font-size:.88rem}
+.cov{width:100%;border-collapse:collapse;font-size:.92rem}
+.cov th,.cov td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cov th{color:var(--muted);font-size:.82rem}
+.cov td:first-child{font-weight:700;white-space:nowrap}
+.note{color:var(--muted);font-size:.88rem}
+footer{margin-top:44px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:820px){
+  nav.tabs{position:static}
+  section{scroll-margin-top:12px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:22px}
+  .phone{transform:none;width:min(230px,70vw)}
+  .grid2,.editor-grid{grid-template-columns:minmax(0,1fr)}
+  .cov thead{display:none}
+  .cov tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .cov td{display:block;border:0;padding:2px 0}
+  .cov td:first-child{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="banner"><b>誠實標示：</b>本頁依原版 PopostAI/popost 的 README 文件規格重現，是學習展示，<b>非原版軟體</b>，未執行原版程式碼。標「示範 / mock」的資料是示範內容；真解析平台連結、真影片生成、託管點數、真 MP4 渲染需後端與帳號，標為 blocked。</div>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>貼上爆款連結，<br>換成<span class="hl">你的內容</span>重製</h1>
+    <p class="lead">原版 Popost 的核心流程：貼 10+ 平台的爆款影片或圖文連結，AI agent 分析鉤子、結構、節奏與鏡頭，再用你的主題重製成可編輯的影片專案或圖文輪播——Post to code，產出是能改的專案，不是死檔案。</p>
+    <div class="platforms" aria-label="支援平台">
+      <span>TikTok</span><span>Instagram</span><span>YouTube</span><span>X</span><span>Threads</span><span>LinkedIn</span><span>Reddit</span><span>Lemon8</span><span>小紅書</span><span>抖音</span><span>微信</span><span>微博</span><span>Bilibili</span><span>快手</span>
+    </div>
+    <div class="hero-stats">
+      <div><b>200+</b><span>原版模板（本頁子集）</span></div>
+      <div><b>20+</b><span>AI agent Skill</span></div>
+      <div><b>14</b><span>平台連結辨識</span></div>
+      <div><b>7</b><span>影片類型</span></div>
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="phone-screen" id="phoneScreen">
+    <span class="tag" id="phoneTag">圖文輪播 · 1/4</span>
+    <h3 id="phoneTitle">3 個步驟，把爆款變成你的內容</h3>
+    <p id="phoneBody">貼連結 → 填你的主題 → 產生可編輯專案</p>
+    <div class="bar"><i id="phoneBar"></i></div>
+  </div></div>
+</header>
+
+<nav class="tabs" aria-label="頁面章節">
+  <a href="#workbench">重製工作台</a><a href="#canvas">圖文編輯器</a><a href="#studio">影片 Studio</a>
+  <a href="#templates">模板庫</a><a href="#inspirations">My Inspirations</a><a href="#models">模型設定</a>
+  <a href="#export">匯出</a><a href="#install">安裝與授權</a><a href="#coverage">覆蓋清單</a>
+</nav>
+
+<!-- 1 工作台 -->
+<section id="workbench">
+  <div class="sec-head"><span class="no">01</span><h2>重製工作台</h2></div>
+  <p class="sec-sub">貼連結自動辨識平台（本頁只辨識網域，不抓取原內容——真解析需原版後端），填你的內容，產生重製 brief 與給 AI agent 的指令。沒有參考連結也可以直接用模板（見模板庫）。</p>
+  <div class="grid2">
+    <div class="card">
+      <label class="f" for="linkInput">參考連結（爆款影片 / 圖文）</label>
+      <input type="url" id="linkInput" placeholder="貼上 TikTok / IG / YouTube / 小紅書… 連結" autocomplete="off">
+      <div class="detect" id="detectOut" aria-live="polite"></div>
+      <div class="samples" id="sampleLinks"></div>
+
+      <label class="f" for="topicInput">我的主題 / 產品</label>
+      <input type="text" id="topicInput" value="手沖咖啡入門課">
+      <label class="f" for="audienceInput">目標觀眾</label>
+      <input type="text" id="audienceInput" value="想在家沖好咖啡的上班族">
+      <label class="f" for="pointsInput">賣點 / 重點（每行一個）</label>
+      <textarea id="pointsInput">水溫 92°C 是關鍵
+粉水比 1:15 不失手
+悶蒸 30 秒香氣翻倍</textarea>
+      <label class="f" for="ctaInput">行動呼籲 CTA</label>
+      <input type="text" id="ctaInput" value="留言「咖啡」領免費沖煮表">
+
+      <label class="f">產出形式</label>
+      <div class="mode-toggle" role="group" aria-label="產出形式">
+        <button type="button" id="modeVideo" aria-pressed="true">影片</button>
+        <button type="button" id="modeCarousel" aria-pressed="false">圖文輪播</button>
+      </div>
+      <label class="f" id="typeLabel">影片類型（原版七類）</label>
+      <div class="type-grid" id="typeGrid"></div>
+
+      <label class="f" for="agentSelect">執行 agent（原版 20+ Skill）</label>
+      <select id="agentSelect">
+        <option>Claude Code</option><option>Codex</option><option>Cursor</option>
+        <option>Gemini CLI</option><option>其他相容 Skill 的 agent</option>
+      </select>
+      <div class="row" style="margin-top:18px">
+        <button class="btn" id="generateBtn" type="button">產生重製 brief 與指令</button>
+        <button class="btn ghost" id="saveInspoBtn" type="button">收藏到 My Inspirations</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="out-head"><b>重製 brief</b><button class="btn ghost small" data-copy="briefOut" type="button">複製</button></div>
+        <pre class="out" id="briefOut">填好左邊按「產生」，brief 會出現在這裡，並同步套用到下方圖文編輯器與 Studio。</pre>
+        <div class="out-head"><b>給 agent 的指令（Post to code）</b><button class="btn ghost small" data-copy="agentOut" type="button">複製</button></div>
+        <pre class="out" id="agentOut">原版流程：把指令交給裝好 Popost Skill 的 agent，產出可編輯專案。本頁只產生指令文字，不執行 agent。</pre>
+      </div>
+      <div class="card analysis">
+        <div class="out-head"><b>結構分析面板</b><span class="pill mock">示範分析</span></div>
+        <p class="note" style="margin:0 0 6px">原版由 agent 實際拆解參考內容；本頁依所選類型給示範分數，不解析你的連結。</p>
+        <div id="meters"></div>
+        <ul id="analysisNotes"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 圖文編輯器 -->
+<section id="canvas">
+  <div class="sec-head"><span class="no">02</span><h2>圖文 Canvas 編輯器</h2></div>
+  <p class="sec-sub">改文案、圖片、字體顏色、圖層順序、投影片排序，左邊即時預覽。改完可匯出 PNG（見匯出區，或直接按下方按鈕）。</p>
+  <div class="card editor-grid">
+    <div>
+      <div class="slide-preview" id="slidePreview">
+        <img class="bgimg" id="slideBgImg" alt="" hidden>
+        <div class="layer ly-badge" id="lyBadge"></div>
+        <div class="layer ly-title" id="lyTitle"></div>
+        <div class="layer ly-body" id="lyBody"></div>
+        <div class="layer ly-foot"><span id="lyFootTopic"></span><span id="lyFootPage"></span></div>
+      </div>
+      <div class="slide-list" id="slideList" role="group" aria-label="投影片"></div>
+      <div class="row">
+        <button class="btn ghost small" id="addSlideBtn" type="button">＋ 新增一頁</button>
+        <button class="btn ghost small" id="delSlideBtn" type="button">刪除此頁</button>
+        <button class="btn ghost small" id="slideLeftBtn" type="button">← 前移</button>
+        <button class="btn ghost small" id="slideRightBtn" type="button">後移 →</button>
+      </div>
+    </div>
+    <div>
+      <label class="f" for="slideBadge">標籤</label>
+      <input type="text" id="slideBadge">
+      <label class="f" for="slideTitle">標題文案</label>
+      <textarea id="slideTitle" rows="2"></textarea>
+      <label class="f" for="slideBody">內文</label>
+      <textarea id="slideBody" rows="2"></textarea>
+      <div class="ctrl-row">
+        <div><label class="f" for="bgColor">背景色</label><input type="color" id="bgColor"></div>
+        <div><label class="f" for="bgColor2">漸層尾色</label><input type="color" id="bgColor2"></div>
+        <div><label class="f" for="titleColor">標題顏色</label><input type="color" id="titleColor"></div>
+        <div><label class="f" for="titleSize">標題字級 <span id="titleSizeVal"></span></label>
+          <input type="range" id="titleSize" min="22" max="56" step="1"></div>
+      </div>
+      <label class="f" for="slideImage">背景圖片（本地上傳，套用到此頁）</label>
+      <input type="file" id="slideImage" accept="image/*">
+      <div class="row" style="margin-top:6px">
+        <button class="btn ghost small" id="clearSlideImage" type="button">移除背景圖</button>
+      </div>
+      <label class="f">圖層順序（上 = 最上層）</label>
+      <ul class="layer-list" id="layerList"></ul>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="exportPngBtn" type="button">匯出此頁 PNG</button>
+        <button class="btn ghost" id="exportJpgBtn" type="button">匯出 JPG</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Studio -->
+<section id="studio">
+  <div class="sec-head"><span class="no">03</span><h2>影片 Studio</h2><span class="pill mock">預覽為模擬播放</span></div>
+  <p class="sec-sub">改片段元素文字、字幕、時長與順序，時間軸與預覽即時更新。真 MP4 渲染需原版後端（FFmpeg），本頁只做專案編輯與模擬播放。</p>
+  <div class="card">
+    <div class="studio-preview" id="studioPreview">
+      <span class="clip-type" id="clipTypeLabel"></span>
+      <span class="clip-time" id="clipTimeLabel"></span>
+      <h3 id="clipHeadline"></h3>
+      <div class="subtitle" id="clipSubtitle"></div>
+    </div>
+    <div class="playbar"><i id="playFill"></i></div>
+    <div class="row">
+      <button class="btn" id="playBtn" type="button">▶ 模擬播放</button>
+      <button class="btn ghost" id="ratioBtn" type="button">切換 9:16 直式</button>
+      <span class="note" id="totalDuration"></span>
+    </div>
+    <div class="timeline" id="timeline" role="group" aria-label="時間軸片段"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <label class="f" for="clipText">片段主文字（元素）</label>
+        <textarea id="clipText" rows="2"></textarea>
+        <label class="f" for="clipSub">字幕</label>
+        <input type="text" id="clipSub">
+      </div>
+      <div>
+        <label class="f" for="clipKind">片段類型</label>
+        <select id="clipKind">
+          <option>鉤子</option><option>主播口播</option><option>產品特寫</option><option>字卡</option>
+          <option>動畫</option><option>示範畫面</option><option>CTA 結尾</option>
+        </select>
+        <label class="f" for="clipDur">時長（秒）<span id="clipDurVal"></span></label>
+        <input type="range" id="clipDur" min="1" max="10" step="0.5">
+        <div class="row">
+          <button class="btn ghost small" id="addClipBtn" type="button">＋ 新增片段</button>
+          <button class="btn ghost small" id="delClipBtn" type="button">刪除片段</button>
+          <button class="btn ghost small" id="clipLeftBtn" type="button">← 前移</button>
+          <button class="btn ghost small" id="clipRightBtn" type="button">後移 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 模板庫 -->
+<section id="templates">
+  <div class="sec-head"><span class="no">04</span><h2>模板庫</h2><span class="pill sub">子集</span></div>
+  <p class="sec-sub">原版有 200+ 模板；本頁收錄 <span id="tplCount"></span> 個示範模板（名稱與結構依原版七類影片與輪播形式整理，非原版模板檔）。沒有參考連結時直接套模板開始。按「套用」會把結構寫入上方編輯器與 Studio。</p>
+  <div class="row" style="margin-bottom:12px">
+    <input type="search" id="tplSearch" placeholder="搜尋模板名稱或關鍵字…" style="flex:1;min-width:200px" aria-label="搜尋模板">
+  </div>
+  <div class="chips" id="tplChips" role="group" aria-label="模板分類"></div>
+  <div class="tpl-grid" id="tplGrid"></div>
+  <div class="empty" id="tplEmpty" hidden>沒有符合的模板，換個關鍵字或分類試試。</div>
+</section>
+
+<!-- 5 Inspirations + 素材 -->
+<section id="inspirations">
+  <div class="sec-head"><span class="no">05</span><h2>My Inspirations 與本地素材</h2></div>
+  <p class="sec-sub">收藏想重製的連結（只存在這個分頁，重新整理就清空）；本地影片、圖片、截圖可上傳預覽，當作重製素材參考。</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="out-head"><b>收藏連結</b><span class="note" id="inspoCount"></span></div>
+      <ul class="inspo-list" id="inspoList"></ul>
+      <div class="empty" id="inspoEmpty">還沒有收藏。在上方工作台貼連結，按「收藏到 My Inspirations」。</div>
+    </div>
+    <div class="card">
+      <label class="f" for="assetInput">上傳本地素材（圖片 / 影片 / 截圖）</label>
+      <input type="file" id="assetInput" accept="image/*,video/*" multiple>
+      <p class="note">檔案只在本機瀏覽器預覽，不上傳任何伺服器。圖片素材可按「設為投影片背景」套用到圖文編輯器目前頁。</p>
+      <div class="asset-grid" id="assetGrid"></div>
+      <div class="empty" id="assetEmpty">尚未上傳素材。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 模型 -->
+<section id="models">
+  <div class="sec-head"><span class="no">06</span><h2>模型供應商設定</h2><span class="pill mock">mock</span></div>
+  <p class="sec-sub">原版圖像、影片、TTS 模型可自備 API key，或用 Popost 託管點數。本頁是設定介面示範：key 只留在輸入框、不儲存不送出；點數餘額與估價是示範數字。</p>
+  <div class="card">
+    <div class="ctrl-row">
+      <div><label class="f" for="imgModel">圖像模型</label>
+        <select id="imgModel"><option>自備 key：通用圖像 API</option><option>Popost 託管圖像</option><option>不用圖像模型</option></select></div>
+      <div><label class="f" for="vidModel">影片模型</label>
+        <select id="vidModel"><option>自備 key：通用影片 API</option><option>Popost 託管影片</option><option>不用影片模型</option></select></div>
+      <div><label class="f" for="ttsModel">TTS 語音模型</label>
+        <select id="ttsModel"><option>自備 key：通用 TTS API</option><option>Popost 託管 TTS</option><option>不用 TTS（上字幕即可）</option></select></div>
+      <div><label class="f" for="apiKey">API key（自備時填）</label>
+        <input type="password" id="apiKey" placeholder="sk-…（不儲存）" autocomplete="off"></div>
+    </div>
+    <div class="ctrl-row" style="margin-top:8px">
+      <div><label class="f" for="pointsRange">託管點數餘額（示範）<span id="pointsVal"></span></label>
+        <input type="range" id="pointsRange" min="0" max="2000" step="50" value="800"></div>
+      <div><label class="f" for="genCount">預計生成次數</label>
+        <input type="number" id="genCount" min="1" max="100" value="5"></div>
+    </div>
+    <p class="note" id="costOut" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn ghost" id="testModelBtn" type="button">測試連線（mock）</button>
+      <span class="note" id="testModelOut"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 匯出 -->
+<section id="export">
+  <div class="sec-head"><span class="no">07</span><h2>匯出</h2></div>
+  <p class="sec-sub">專案 JSON / HTML / PNG / JPG 在本頁真下載；MP4 與剪映 / CapCut 草稿需原版後端渲染，標 blocked。</p>
+  <div class="export-grid">
+    <div class="export-card"><h3>專案 JSON</h3><p>完整專案：參考連結、brief、投影片、時間軸、模板與模型設定（不含 API key）。Post to code 的可編輯專案概念。</p>
+      <button class="btn ghost" id="exportJsonBtn" type="button">下載 JSON</button></div>
+    <div class="export-card"><h3>HTML 預覽檔</h3><p>把輪播投影片輸出成單一 HTML，瀏覽器直接開。</p>
+      <button class="btn ghost" id="exportHtmlBtn" type="button">下載 HTML</button></div>
+    <div class="export-card"><h3>PNG / JPG</h3><p>目前投影片輸出 1080×1350 圖檔。</p>
+      <div class="row"><button class="btn ghost small" id="exportPngBtn2" type="button">PNG</button>
+      <button class="btn ghost small" id="exportJpgBtn2" type="button">JPG</button></div></div>
+    <div class="export-card"><h3>MP4 影片 <span class="pill blocked">blocked</span></h3><p>真渲染需原版後端 + FFmpeg + 生成模型，本頁無法產出。專案 JSON 可帶回原版環境渲染。</p>
+      <button class="btn ghost" type="button" disabled>需後端，無法匯出</button></div>
+    <div class="export-card"><h3>剪映 / CapCut 草稿 <span class="pill blocked">blocked</span></h3><p>原版可匯出草稿到剪映 / CapCut 繼續剪；草稿格式需原版程式產生，本頁不偽造。</p>
+      <button class="btn ghost" type="button" disabled>需原版程式</button></div>
+    <div class="export-card"><h3>Agent 指令</h3><p>複製工作台產生的指令，交給裝好 Popost Skill 的 agent 執行。</p>
+      <button class="btn ghost" data-copy="agentOut" type="button">複製指令</button></div>
+  </div>
+</section>
+
+<!-- 8 安裝授權 -->
+<section id="install">
+  <div class="sec-head"><span class="no">08</span><h2>安裝與授權</h2></div>
+  <p class="sec-sub">以下是原版 README 的安裝方式與授權條款整理；本頁不執行安裝。</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="out-head"><b>安裝指令（原版）</b><button class="btn ghost small" data-copy="installCmd" type="button">複製</button></div>
+      <pre class="out" id="installCmd">npm install -g popost &amp;&amp; popost install</pre>
+      <label class="f">系統需求</label>
+      <ul style="margin:0;padding-left:1.2em;color:var(--muted)">
+        <li>Node.js ^20.19 或 &gt;= 22.12</li>
+        <li>FFmpeg（影片渲染）</li>
+        <li>Chrome / Chromium（抓取與渲染）</li>
+        <li>相容 Skill 的 AI agent（如 Codex、Claude Code）</li>
+        <li>圖像 / 影片 / TTS 模型：自備 API key 或 Popost 託管點數</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="out-head"><b>授權（Apache-2.0 附加條款）</b></div>
+      <ul style="margin:0;padding-left:1.2em;color:var(--muted)">
+        <li>自用、接案、單一組織內部使用：可以。</li>
+        <li>拿去開 SaaS、商業轉售：需 CLIPCAT AI LTD 書面授權。</li>
+        <li>用它產出的內容歸使用者所有。</li>
+      </ul>
+      <p class="note">條款以原版 repo 的 LICENSE 為準，本頁為摘要整理，不構成法律意見。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 覆蓋清單 -->
+<section id="coverage">
+  <div class="sec-head"><span class="no">09</span><h2>覆蓋清單</h2></div>
+  <p class="sec-sub">逐項對照原版 README 規格：已做 = 本頁真能操作；子集 = 原版量大只收一部分；mock = 介面示範；blocked = 需後端 / 帳號 / 原版程式。</p>
+  <div class="card" style="padding:6px 18px">
+  <table class="cov">
+    <thead><tr><th>原版規格</th><th>狀態</th><th>本頁做到什麼</th></tr></thead>
+    <tbody id="covBody"></tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p>Popost 展示站：依 PopostAI/popost 原版 README 文件規格重現的學習展示，非原版軟體，未執行原版程式碼。示範模板、示範分析與 mock 數字皆已標明；收藏與素材只存在本分頁。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2600); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ---------- 平台辨識 ---------- */
+var PLATFORMS=[
+  {name:"TikTok",hosts:["tiktok.com"]},{name:"Instagram",hosts:["instagram.com"]},
+  {name:"YouTube",hosts:["youtube.com","youtu.be"]},{name:"X",hosts:["x.com","twitter.com"]},
+  {name:"Threads",hosts:["threads.net","threads.com"]},{name:"LinkedIn",hosts:["linkedin.com"]},
+  {name:"Reddit",hosts:["reddit.com"]},{name:"Lemon8",hosts:["lemon8-app.com","lemon8.com"]},
+  {name:"小紅書",hosts:["xiaohongshu.com","xhslink.com"]},{name:"抖音",hosts:["douyin.com"]},
+  {name:"微信",hosts:["weixin.qq.com","mp.weixin.qq.com"]},{name:"微博",hosts:["weibo.com","weibo.cn"]},
+  {name:"Bilibili",hosts:["bilibili.com","b23.tv"]},{name:"快手",hosts:["kuaishou.com","chenzhongtech.com"]}
+];
+function detectPlatform(raw){
+  if(!raw || !raw.trim()) return null;
+  var s=raw.trim(); if(!/^https?:\/\//i.test(s)) s="https://"+s;
+  var host; try{ host=new URL(s).hostname.toLowerCase().replace(/^www\./,""); }catch(e){ return {error:true}; }
+  for(var i=0;i<PLATFORMS.length;i++){
+    for(var j=0;j<PLATFORMS[i].hosts.length;j++){
+      var h=PLATFORMS[i].hosts[j];
+      if(host===h || host.endsWith("."+h)) return {name:PLATFORMS[i].name,host:host};
+    }
+  }
+  return {unknown:true,host:host};
+}
+function refreshDetect(){
+  var v=$("linkInput").value, out=$("detectOut"), d=detectPlatform(v);
+  if(!v.trim()){ out.innerHTML='<span style="color:var(--muted)">未填連結也可以：直接用模板或本地素材開始。</span>'; return null; }
+  if(d.error){ out.innerHTML='<span class="bad">連結格式看不懂，檢查一下是否完整。</span>'; return null; }
+  if(d.unknown){ out.innerHTML='<span class="bad">辨識不到平台（'+esc(d.host)+'），不在原版 14 個支援平台內。</span>'; return null; }
+  out.innerHTML='<span class="ok">✓ 已辨識：'+esc(d.name)+'</span> <span style="color:var(--muted)">（只辨識網域，真抓取解析需原版後端）</span>';
+  return d;
+}
+$("linkInput").addEventListener("input",refreshDetect);
+var SAMPLES=[
+  ["TikTok 範例","https://www.tiktok.com/@creator/video/7300000000000000000"],
+  ["小紅書範例","https://www.xiaohongshu.com/explore/65a000000000000000000000"],
+  ["YouTube 範例","https://www.youtube.com/shorts/abcDEF12345"],
+  ["IG 範例","https://www.instagram.com/reel/Cxyz1234567/"]
+];
+SAMPLES.forEach(function(s){
+  var b=document.createElement("button"); b.type="button"; b.textContent=s[0];
+  b.addEventListener("click",function(){ $("linkInput").value=s[1]; refreshDetect(); });
+  $("sampleLinks").appendChild(b);
+});
+
+/* ---------- 類型 ---------- */
+var VIDEO_TYPES=[
+  ["AI 主播","虛擬主播口播帶內容"],["創意廣告","概念先行、記憶點強"],["產品宣傳","功能與場景展示"],
+  ["動態設計","字體與圖形律動"],["帶貨","痛點—實證—下單"],["動畫","角色或圖解動畫"],["解說","旁白拆解知識點"]
+];
+var CAROUSEL_TYPES=[
+  ["教學步驟型","封面鉤子→步驟→總結"],["清單收藏型","N 個方法逐頁展開"],["對比型","錯誤 vs 正確對照"],
+  ["故事型","情境→轉折→解法"],["產品型","痛點→產品→見證→CTA"]
+];
+var mode="video", selectedType=VIDEO_TYPES[6][0];
+function renderTypes(){
+  var list = mode==="video"?VIDEO_TYPES:CAROUSEL_TYPES;
+  $("typeLabel").textContent = mode==="video"?"影片類型（原版七類）":"輪播結構";
+  if(!list.some(function(t){return t[0]===selectedType;})) selectedType=list[0][0];
+  var g=$("typeGrid"); g.innerHTML="";
+  list.forEach(function(t){
+    var b=document.createElement("button"); b.type="button";
+    b.setAttribute("aria-pressed", t[0]===selectedType?"true":"false");
+    b.innerHTML="<b>"+esc(t[0])+"</b><span>"+esc(t[1])+"</span>";
+    b.addEventListener("click",function(){ selectedType=t[0]; renderTypes(); renderAnalysis(); });
+    g.appendChild(b);
+  });
+}
+function setMode(m){
+  mode=m;
+  $("modeVideo").setAttribute("aria-pressed", m==="video"?"true":"false");
+  $("modeCarousel").setAttribute("aria-pressed", m==="carousel"?"true":"false");
+  renderTypes(); renderAnalysis();
+}
+$("modeVideo").addEventListener("click",function(){setMode("video");});
+$("modeCarousel").addEventListener("click",function(){setMode("carousel");});
+
+/* ---------- 示範分析 ---------- */
+var ANALYSIS={
+  "AI 主播":[88,76,70,62,["前 2 秒主播直視鏡頭丟問題，鉤子強","口播節奏固定，每 5 秒一個資訊點","鏡頭以中景為主，靠字幕與貼圖變化"]],
+  "創意廣告":[95,72,84,90,["反常識開場製造好奇缺口","中段反轉揭曉產品角色","結尾品牌記憶點停留 2 秒"]],
+  "產品宣傳":[80,85,74,88,["開場直接展示使用結果","功能點以特寫鏡頭逐一證明","CTA 前加社會證明"]],
+  "動態設計":[84,68,96,78,["字體律動跟音樂重拍對齊","資訊密度高，靠節奏留人","轉場本身就是記憶點"]],
+  "帶貨":[92,88,80,70,["痛點共鳴開場，3 秒內點名人群","實測畫面建立信任","限時與價格錨點收尾"]],
+  "動畫":[86,74,82,84,["角色表情做鉤子","每幕一個動作、一個笑點或知識點","結尾回收開場梗"]],
+  "解說":[82,90,72,66,["問題式鉤子：為什麼…？","結構是結論先行再拆解","圖解鏡頭輔助理解"]]
+};
+function renderAnalysis(){
+  var a=ANALYSIS[selectedType]||[85,80,78,72,["封面標題即鉤子，一句話講完價值","每頁一個重點，滑動節奏穩定","最後一頁 CTA 與收藏提醒"]];
+  var labels=["鉤子","結構","節奏","鏡頭"];
+  $("meters").innerHTML=labels.map(function(l,i){
+    return '<div class="meter"><span>'+l+'</span><div class="track"><div class="fill" style="width:'+a[i]+'%"></div></div><b>'+a[i]+'</b></div>';
+  }).join("");
+  $("analysisNotes").innerHTML=a[4].map(function(n){return "<li>"+esc(n)+"</li>";}).join("");
+}
+
+/* ---------- 狀態：投影片與片段 ---------- */
+var GRADS=[["#6c4cf1","#ff4d5e"],["#0a9d8a","#1463c3"],["#ff9a3d","#ff4d5e"],["#17141c","#6c4cf1"],["#1463c3","#6c4cf1"],["#d92b3d","#ff9a3d"]];
+var slides=[
+  {badge:"圖文輪播",title:"3 個步驟，把爆款變成你的內容",body:"貼連結 → 填你的主題 → 產生可編輯專案",bg:"#6c4cf1",bg2:"#ff4d5e",color:"#ffffff",size:36,img:null},
+  {badge:"重點 1",title:"水溫 92°C 是關鍵",body:"太燙苦、太涼酸，先量水溫再談手法。",bg:"#0a9d8a",bg2:"#1463c3",color:"#ffffff",size:36,img:null},
+  {badge:"重點 2",title:"粉水比 1:15 不失手",body:"20 克粉配 300 克水，新手最穩的比例。",bg:"#ff9a3d",bg2:"#ff4d5e",color:"#ffffff",size:36,img:null},
+  {badge:"行動呼籲",title:"留言「咖啡」領免費沖煮表",body:"收藏這篇，下次沖煮照著做。",bg:"#17141c",bg2:"#6c4cf1",color:"#ffffff",size:34,img:null}
+];
+var curSlide=0;
+var layers=[["badge","標籤"],["title","標題"],["body","內文"],["foot","頁尾"]];
+var clips=[
+  {kind:"鉤子",text:"你沖的咖啡為什麼總是苦？",sub:"問題出在水溫，不是豆子",dur:3},
+  {kind:"解說",text:"水溫 92°C，粉水比 1:15",sub:"兩個數字記住就夠",dur:5},
+  {kind:"示範畫面",text:"悶蒸 30 秒，香氣翻倍",sub:"看氣泡均勻冒出就對了",dur:5},
+  {kind:"CTA 結尾",text:"留言「咖啡」領沖煮表",sub:"追蹤看更多手沖技巧",dur:3}
+];
+var curClip=0;
+
+function renderSlide(){
+  var s=slides[curSlide], pv=$("slidePreview");
+  pv.style.background="linear-gradient(160deg,"+s.bg+","+s.bg2+")";
+  var img=$("slideBgImg");
+  if(s.img){ img.src=s.img; img.hidden=false; } else { img.hidden=true; img.removeAttribute("src"); }
+  $("lyBadge").textContent=s.badge; $("lyTitle").textContent=s.title; $("lyBody").textContent=s.body;
+  $("lyTitle").style.color=s.color; $("lyTitle").style.fontSize=s.size+"px";
+  $("lyFootTopic").textContent=$("topicInput").value||"";
+  $("lyFootPage").textContent=(curSlide+1)+" / "+slides.length;
+  layers.forEach(function(l,i){
+    var el={badge:$("lyBadge"),title:$("lyTitle"),body:$("lyBody"),foot:document.querySelector(".ly-foot")}[l[0]];
+    el.style.zIndex=String(layers.length-i);
+  });
+  /* 同步手機預覽 */
+  $("phoneTag").textContent="圖文輪播 · "+(curSlide+1)+"/"+slides.length;
+  $("phoneTitle").textContent=s.title; $("phoneBody").textContent=s.body;
+  $("phoneBar").style.width=Math.round((curSlide+1)/slides.length*100)+"%";
+  $("phoneScreen").style.background="linear-gradient(160deg,"+s.bg+","+s.bg2+")";
+  /* 控制項 */
+  $("slideBadge").value=s.badge; $("slideTitle").value=s.title; $("slideBody").value=s.body;
+  $("bgColor").value=s.bg; $("bgColor2").value=s.bg2; $("titleColor").value=s.color;
+  $("titleSize").value=s.size; $("titleSizeVal").textContent="（"+s.size+"px）";
+  var list=$("slideList"); list.innerHTML="";
+  slides.forEach(function(sl,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent="第 "+(i+1)+" 頁";
+    b.setAttribute("aria-pressed", i===curSlide?"true":"false");
+    b.addEventListener("click",function(){curSlide=i;renderSlide();});
+    list.appendChild(b);
+  });
+  renderLayers();
+}
+function renderLayers(){
+  var ul=$("layerList"); ul.innerHTML="";
+  layers.forEach(function(l,i){
+    var li=document.createElement("li");
+    li.innerHTML="<span>"+esc(l[1])+" 圖層</span>";
+    var up=document.createElement("button"); up.type="button"; up.className="icon-btn"; up.textContent="↑";
+    up.setAttribute("aria-label",l[1]+"上移一層"); up.disabled=i===0;
+    up.addEventListener("click",function(){ var t=layers[i-1];layers[i-1]=layers[i];layers[i]=t;renderSlide(); });
+    var dn=document.createElement("button"); dn.type="button"; dn.className="icon-btn"; dn.textContent="↓";
+    dn.setAttribute("aria-label",l[1]+"下移一層"); dn.disabled=i===layers.length-1;
+    dn.addEventListener("click",function(){ var t=layers[i+1];layers[i+1]=layers[i];layers[i]=t;renderSlide(); });
+    li.appendChild(up); li.appendChild(dn); ul.appendChild(li);
+  });
+}
+[["slideBadge","badge"],["slideTitle","title"],["slideBody","body"]].forEach(function(p){
+  $(p[0]).addEventListener("input",function(){ slides[curSlide][p[1]]=this.value; renderSlideKeepFocus(p[0]); });
+});
+[["bgColor","bg"],["bgColor2","bg2"],["titleColor","color"]].forEach(function(p){
+  $(p[0]).addEventListener("input",function(){ slides[curSlide][p[1]]=this.value; renderSlide(); });
+});
+$("titleSize").addEventListener("input",function(){ slides[curSlide].size=+this.value; renderSlide(); });
+function renderSlideKeepFocus(id){
+  var v=$(id).value, pos=$(id).selectionStart;
+  renderSlide(); $(id).value=v;
+  try{ $(id).setSelectionRange(pos,pos); }catch(e){}
+  if(document.activeElement!==$(id)) $(id).focus();
+}
+$("addSlideBtn").addEventListener("click",function(){
+  var g=GRADS[slides.length%GRADS.length];
+  slides.splice(curSlide+1,0,{badge:"新頁面",title:"在這裡寫標題",body:"在這裡寫內文",bg:g[0],bg2:g[1],color:"#ffffff",size:36,img:null});
+  curSlide++; renderSlide(); toast("已新增一頁，共 "+slides.length+" 頁");
+});
+$("delSlideBtn").addEventListener("click",function(){
+  if(slides.length<=1){ toast("至少保留一頁"); return; }
+  slides.splice(curSlide,1); curSlide=Math.max(0,curSlide-1); renderSlide();
+});
+$("slideLeftBtn").addEventListener("click",function(){
+  if(curSlide===0) return; var t=slides[curSlide-1];slides[curSlide-1]=slides[curSlide];slides[curSlide]=t;curSlide--;renderSlide();
+});
+$("slideRightBtn").addEventListener("click",function(){
+  if(curSlide===slides.length-1) return; var t=slides[curSlide+1];slides[curSlide+1]=slides[curSlide];slides[curSlide]=t;curSlide++;renderSlide();
+});
+$("slideImage").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return;
+  slides[curSlide].img=URL.createObjectURL(f); renderSlide(); toast("背景圖已套用到第 "+(curSlide+1)+" 頁");
+});
+$("clearSlideImage").addEventListener("click",function(){ slides[curSlide].img=null; renderSlide(); });
+
+/* ---------- Studio ---------- */
+var CLIP_BG={"鉤子":"linear-gradient(150deg,#d92b3d,#ff9a3d)","主播口播":"linear-gradient(150deg,#1463c3,#6c4cf1)",
+  "產品特寫":"linear-gradient(150deg,#0a9d8a,#1463c3)","字卡":"linear-gradient(150deg,#17141c,#3a3450)",
+  "動畫":"linear-gradient(150deg,#6c4cf1,#ff4d5e)","示範畫面":"linear-gradient(150deg,#0a9d8a,#7ac74f)",
+  "CTA 結尾":"linear-gradient(150deg,#ff4d5e,#6c4cf1)","解說":"linear-gradient(150deg,#1463c3,#0a9d8a)"};
+function totalDur(){ return clips.reduce(function(a,c){return a+c.dur;},0); }
+function renderStudio(playingIdx){
+  var c=clips[curClip];
+  $("studioPreview").style.background=CLIP_BG[c.kind]||CLIP_BG["字卡"];
+  $("clipTypeLabel").textContent=c.kind;
+  var start=clips.slice(0,curClip).reduce(function(a,x){return a+x.dur;},0);
+  $("clipTimeLabel").textContent=start.toFixed(1)+"s – "+(start+c.dur).toFixed(1)+"s";
+  $("clipHeadline").textContent=c.text; $("clipSubtitle").textContent=c.sub;
+  $("totalDuration").textContent="總長 "+totalDur().toFixed(1)+" 秒 · "+clips.length+" 個片段";
+  $("clipText").value=c.text; $("clipSub").value=c.sub; $("clipKind").value=c.kind;
+  $("clipDur").value=c.dur; $("clipDurVal").textContent="（"+c.dur+" 秒）";
+  var tl=$("timeline"); tl.innerHTML="";
+  clips.forEach(function(cl,i){
+    var b=document.createElement("button"); b.type="button";
+    b.style.flexGrow=String(Math.max(1,cl.dur));
+    b.innerHTML=esc(cl.kind)+"<small>"+cl.dur+"s</small>"+esc(cl.text.slice(0,14));
+    b.setAttribute("aria-pressed", i===curClip?"true":"false");
+    if(i===playingIdx) b.className="playing";
+    b.addEventListener("click",function(){ stopPlay(); curClip=i; renderStudio(); });
+    tl.appendChild(b);
+  });
+}
+$("clipText").addEventListener("input",function(){ clips[curClip].text=this.value;
+  $("clipHeadline").textContent=this.value; });
+$("clipText").addEventListener("change",function(){ renderStudio(); });
+$("clipSub").addEventListener("input",function(){ clips[curClip].sub=this.value;
+  $("clipSubtitle").textContent=this.value; });
+$("clipKind").addEventListener("change",function(){ clips[curClip].kind=this.value; renderStudio(); });
+$("clipDur").addEventListener("input",function(){ clips[curClip].dur=+this.value; renderStudio(); });
+$("addClipBtn").addEventListener("click",function(){
+  clips.splice(curClip+1,0,{kind:"字卡",text:"新片段文字",sub:"新字幕",dur:3});
+  curClip++; renderStudio(); toast("已新增片段");
+});
+$("delClipBtn").addEventListener("click",function(){
+  if(clips.length<=1){ toast("至少保留一個片段"); return; }
+  clips.splice(curClip,1); curClip=Math.max(0,curClip-1); renderStudio();
+});
+$("clipLeftBtn").addEventListener("click",function(){
+  if(curClip===0) return; var t=clips[curClip-1];clips[curClip-1]=clips[curClip];clips[curClip]=t;curClip--;renderStudio();
+});
+$("clipRightBtn").addEventListener("click",function(){
+  if(curClip===clips.length-1) return; var t=clips[curClip+1];clips[curClip+1]=clips[curClip];clips[curClip]=t;curClip++;renderStudio();
+});
+$("ratioBtn").addEventListener("click",function(){
+  var p=$("studioPreview"), on=p.classList.toggle("ratio916");
+  this.textContent=on?"切換 16:9 橫式":"切換 9:16 直式";
+});
+var playTimer=null, playStart=0;
+function stopPlay(){
+  if(playTimer){ clearInterval(playTimer); playTimer=null; }
+  $("playBtn").textContent="▶ 模擬播放"; $("playFill").style.width="0%";
+}
+$("playBtn").addEventListener("click",function(){
+  if(playTimer){ stopPlay(); renderStudio(); return; }
+  var total=totalDur(); playStart=Date.now();
+  this.textContent="⏸ 停止";
+  playTimer=setInterval(function(){
+    var el=(Date.now()-playStart)/1000;
+    if(el>=total){ stopPlay(); curClip=clips.length-1; renderStudio(); toast("模擬播放結束（真渲染需原版後端）"); return; }
+    $("playFill").style.width=(el/total*100)+"%";
+    var acc=0, idx=0;
+    for(var i=0;i<clips.length;i++){ if(el<acc+clips[i].dur){ idx=i; break; } acc+=clips[i].dur; }
+    if(idx!==curClip){ curClip=idx; renderStudio(idx); }
+  },120);
+});
+</script>
+<script>
+"use strict";
+/* ---------- 產生 brief / 指令 ---------- */
+function points(){ return $("pointsInput").value.split("\n").map(function(s){return s.trim();}).filter(Boolean); }
+$("generateBtn").addEventListener("click",function(){
+  var d=refreshDetect(), topic=$("topicInput").value.trim()||"（未填主題）",
+      aud=$("audienceInput").value.trim()||"（未填觀眾）", cta=$("ctaInput").value.trim(),
+      pts=points(), link=$("linkInput").value.trim(), agent=$("agentSelect").value;
+  var form=mode==="video"?"影片 · "+selectedType:"圖文輪播 · "+selectedType;
+  var brief=[
+    "【重製 brief】",
+    "形式："+form,
+    "參考："+(link?(d?d.name+" 連結 ":"連結 ")+link:"無參考連結（用模板結構）"),
+    "我的主題："+topic,
+    "目標觀眾："+aud,
+    "賣點："+(pts.length?pts.join("；"):"（未填）"),
+    "CTA："+(cta||"（未填）"),
+    "",
+    "重製原則（依原版流程）：保留參考的鉤子位置、結構順序與節奏，",
+    "把內容全部換成我的主題；產出可編輯專案（Post to code），",
+    "文字、字幕、圖層、時間軸都能再改，不要只給成品檔。"
+  ].join("\n");
+  $("briefOut").textContent=brief;
+  $("agentOut").textContent=[
+    "# 交給 "+agent+"（需先安裝 Popost Skill：npm install -g popost && popost install）",
+    "用 Popost 重製這支內容：",
+    (link?"參考連結："+link:"參考：無連結，用「"+selectedType+"」模板結構"),
+    "形式："+form,
+    "主題："+topic+"｜觀眾："+aud,
+    "賣點："+pts.join("；"),
+    "CTA："+cta,
+    "先分析鉤子/結構/節奏/鏡頭，再產出可編輯專案，",
+    mode==="video"?"匯出 MP4 並附剪映/CapCut 草稿。":"匯出 PNG/JPG 與 HTML。"
+  ].join("\n");
+  /* 同步套用到編輯器與 Studio */
+  var hook=pts[0]||topic;
+  slides=[{badge:selectedType,title:topic+"："+hook,body:"給"+aud+"的完整整理，往後滑看重點。",
+    bg:GRADS[0][0],bg2:GRADS[0][1],color:"#ffffff",size:34,img:null}];
+  pts.forEach(function(p,i){
+    var g=GRADS[(i+1)%GRADS.length];
+    slides.push({badge:"重點 "+(i+1),title:p,body:"",bg:g[0],bg2:g[1],color:"#ffffff",size:36,img:null});
+  });
+  if(cta) slides.push({badge:"行動呼籲",title:cta,body:"收藏這篇，照著做一次。",bg:"#17141c",bg2:"#6c4cf1",color:"#ffffff",size:32,img:null});
+  curSlide=0; renderSlide();
+  clips=[{kind:"鉤子",text:hook,sub:topic,dur:3}];
+  pts.forEach(function(p){ clips.push({kind:mode==="video"&&selectedType==="AI 主播"?"主播口播":"解說",text:p,sub:"",dur:4}); });
+  if(cta) clips.push({kind:"CTA 結尾",text:cta,sub:"",dur:3});
+  curClip=0; stopPlay(); renderStudio(); renderAnalysis();
+  toast("brief 已產生，編輯器與 Studio 已同步套用");
+});
+
+/* ---------- 複製 ---------- */
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var txt=$(b.getAttribute("data-copy")).textContent;
+    function done(){ toast("已複製到剪貼簿"); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand("copy");done();}catch(e){toast("複製失敗，請手動選取");}
+      ta.remove();
+    }
+  });
+});
+
+/* ---------- 模板庫（子集） ---------- */
+var TEMPLATES=[
+  ["主播快訊型","AI 主播","虛擬主播 30 秒講完一個新消息",["鉤子提問","主播口播","字卡重點","CTA"]],
+  ["主播帶貨型","AI 主播","主播介紹產品加限時優惠",["痛點","主播展示","價格錨點","下單 CTA"]],
+  ["反轉廣告型","創意廣告","前半誤導、後半揭曉品牌",["反常識開場","鋪陳","反轉揭曉","品牌定格"]],
+  ["一句話廣告型","創意廣告","整支只靠一句記憶點文案",["大字開場","場景連切","文案回收"]],
+  ["功能巡禮型","產品宣傳","逐一特寫每個功能",["結果先行","功能特寫","使用場景","CTA"]],
+  ["開箱實測型","產品宣傳","開箱到實測的完整流程",["開箱","第一印象","實測","結論"]],
+  ["字體律動型","動態設計","大字跟音樂重拍跳動",["重拍大字","資訊連打","收尾定格"]],
+  ["數據動畫型","動態設計","數字成長動畫講成績",["數字起跳","圖表生長","結論大字"]],
+  ["痛點帶貨型","帶貨","點名人群、實證、限時",["痛點共鳴","實測證明","優惠","下單"]],
+  ["對比帶貨型","帶貨","用之前 vs 用之後",["使用前","轉場","使用後","CTA"]],
+  ["角色小劇場","動畫","角色對話帶出知識點",["角色登場","衝突","解法","回收梗"]],
+  ["圖解動畫型","動畫","圖形一步步組裝成概念",["零件出現","組裝","完整概念"]],
+  ["為什麼解說型","解說","問題開場、結論先行拆解",["為什麼？","結論","拆解","總結"]],
+  ["冷知識解說型","解說","三個反直覺事實連發",["事實一","事實二","事實三","CTA"]],
+  ["步驟教學輪播","圖文輪播","封面鉤子加逐步教學",["封面","步驟頁","總結","收藏提醒"]],
+  ["清單收藏輪播","圖文輪播","N 個方法逐頁展開",["封面清單","逐項展開","總表","CTA"]],
+  ["對比輪播","圖文輪播","錯誤做法 vs 正確做法",["封面","錯誤頁","正確頁","結論"]],
+  ["故事輪播","圖文輪播","情境、轉折、解法",["情境","困境","轉折","解法 CTA"]]
+];
+var tplCat="全部";
+function tplCats(){
+  var cats=["全部"]; TEMPLATES.forEach(function(t){ if(cats.indexOf(t[1])<0) cats.push(t[1]); });
+  return cats;
+}
+function renderTplChips(){
+  var box=$("tplChips"); box.innerHTML="";
+  tplCats().forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.textContent=c;
+    b.setAttribute("aria-pressed", c===tplCat?"true":"false");
+    b.addEventListener("click",function(){ tplCat=c; renderTplChips(); renderTemplates(); });
+    box.appendChild(b);
+  });
+}
+function renderTemplates(){
+  var q=$("tplSearch").value.trim().toLowerCase(), grid=$("tplGrid"); grid.innerHTML="";
+  var shown=0;
+  TEMPLATES.forEach(function(t,i){
+    if(tplCat!=="全部"&&t[1]!==tplCat) return;
+    if(q&&(t[0]+t[1]+t[2]+t[3].join("")).toLowerCase().indexOf(q)<0) return;
+    shown++;
+    var g=GRADS[i%GRADS.length], card=document.createElement("div"); card.className="tpl";
+    card.innerHTML='<div class="thumb" style="background:linear-gradient(150deg,'+g[0]+','+g[1]+')">'+esc(t[0])+'</div>'+
+      '<div class="body"><span class="pill sub">'+esc(t[1])+'</span><p>'+esc(t[2])+'<br>結構：'+esc(t[3].join(" → "))+'</p></div>';
+    var btn=document.createElement("button"); btn.type="button"; btn.className="btn ghost small";
+    btn.textContent="套用模板"; btn.style.margin="0 12px 12px";
+    btn.addEventListener("click",function(){ applyTemplate(t); });
+    card.appendChild(btn); grid.appendChild(card);
+  });
+  $("tplEmpty").hidden=shown>0;
+}
+function applyTemplate(t){
+  var topic=$("topicInput").value.trim()||"我的主題", pts=points();
+  if(t[1]==="圖文輪播"){
+    setMode("carousel");
+    slides=t[3].map(function(step,i){
+      var g=GRADS[i%GRADS.length];
+      return {badge:t[0]+" · "+step,
+        title:i===0?topic:(pts[i-1]||step),
+        body:i===0?t[2]:"",bg:g[0],bg2:g[1],color:"#ffffff",size:34,img:null};
+    });
+    curSlide=0; renderSlide();
+    toast("已套用「"+t[0]+"」到圖文編輯器");
+    document.querySelector("#canvas").scrollIntoView({behavior:"smooth"});
+  } else {
+    setMode("video"); selectedType=t[1]; renderTypes(); renderAnalysis();
+    var kindMap={"鉤子提問":"鉤子","主播口播":"主播口播","痛點":"鉤子","痛點共鳴":"鉤子","反常識開場":"鉤子",
+      "大字開場":"字卡","結果先行":"產品特寫","功能特寫":"產品特寫","實測證明":"示範畫面","實測":"示範畫面"};
+    clips=t[3].map(function(step,i){
+      return {kind:kindMap[step]||(step.indexOf("CTA")>=0||step==="下單"?"CTA 結尾":"字卡"),
+        text:i===0?(pts[0]||topic):(pts[i]||step),sub:step,dur:i===0?3:4};
+    });
+    curClip=0; stopPlay(); renderStudio();
+    toast("已套用「"+t[0]+"」到 Studio");
+    document.querySelector("#studio").scrollIntoView({behavior:"smooth"});
+  }
+}
+$("tplSearch").addEventListener("input",renderTemplates);
+$("tplCount").textContent=TEMPLATES.length;
+
+/* ---------- My Inspirations ---------- */
+var inspirations=[
+  {url:"https://www.tiktok.com/@creator/video/7300000000000000000",platform:"TikTok",note:"示範收藏"}
+];
+function renderInspo(){
+  var ul=$("inspoList"); ul.innerHTML="";
+  $("inspoEmpty").style.display=inspirations.length?"none":"block";
+  $("inspoCount").textContent=inspirations.length?inspirations.length+" 個收藏":"";
+  inspirations.forEach(function(it,i){
+    var li=document.createElement("li");
+    li.innerHTML='<div class="meta"><b>'+esc(it.platform)+(it.note?' · '+esc(it.note):"")+'</b><span>'+esc(it.url)+'</span></div>';
+    var use=document.createElement("button"); use.type="button"; use.className="btn ghost small"; use.textContent="用這條重製";
+    use.addEventListener("click",function(){
+      $("linkInput").value=it.url; refreshDetect();
+      document.querySelector("#workbench").scrollIntoView({behavior:"smooth"});
+    });
+    var del=document.createElement("button"); del.type="button"; del.className="btn ghost small"; del.textContent="刪除";
+    del.addEventListener("click",function(){ inspirations.splice(i,1); renderInspo(); });
+    li.appendChild(use); li.appendChild(del); ul.appendChild(li);
+  });
+}
+$("saveInspoBtn").addEventListener("click",function(){
+  var link=$("linkInput").value.trim();
+  if(!link){ toast("先貼一條連結再收藏"); return; }
+  var d=detectPlatform(link);
+  inspirations.unshift({url:link,platform:d&&d.name?d.name:"未辨識",note:$("topicInput").value.trim()});
+  renderInspo(); toast("已收藏到 My Inspirations");
+});
+
+/* ---------- 本地素材 ---------- */
+$("assetInput").addEventListener("change",function(){
+  var files=Array.prototype.slice.call(this.files); if(!files.length) return;
+  $("assetEmpty").style.display="none";
+  files.forEach(function(f){
+    var url=URL.createObjectURL(f), fig=document.createElement("figure");
+    if(f.type.indexOf("video")===0){
+      fig.innerHTML='<video src="'+url+'" controls muted playsinline></video>';
+    } else {
+      fig.innerHTML='<img src="'+url+'" alt="本地素材 '+esc(f.name)+'">';
+    }
+    var cap=document.createElement("figcaption"); cap.textContent=f.name;
+    fig.appendChild(cap);
+    if(f.type.indexOf("image")===0){
+      var b=document.createElement("button"); b.type="button"; b.className="btn ghost small";
+      b.textContent="設為投影片背景"; b.style.margin="0 10px 10px";
+      b.addEventListener("click",function(){
+        slides[curSlide].img=url; renderSlide();
+        toast("已套用到第 "+(curSlide+1)+" 頁背景");
+        document.querySelector("#canvas").scrollIntoView({behavior:"smooth"});
+      });
+      fig.appendChild(b);
+    }
+    $("assetGrid").appendChild(fig);
+  });
+  toast("已載入 "+files.length+" 個本地素材（只在本機預覽）");
+  this.value="";
+});
+
+/* ---------- 模型 mock ---------- */
+function renderCost(){
+  var pts=+$("pointsRange").value, n=Math.max(1,+$("genCount").value||1);
+  $("pointsVal").textContent="（"+pts+" 點）";
+  var per=0, parts=[];
+  if($("imgModel").value.indexOf("託管")>=0){ per+=20; parts.push("圖像 20 點/次"); }
+  if($("vidModel").value.indexOf("託管")>=0){ per+=120; parts.push("影片 120 點/次"); }
+  if($("ttsModel").value.indexOf("託管")>=0){ per+=10; parts.push("TTS 10 點/次"); }
+  if(!per){ $("costOut").textContent="目前都用自備 key 或不用模型：託管點數消耗 0（示範估價）。自備 key 的費用依各供應商計價。"; return; }
+  var total=per*n;
+  $("costOut").textContent="示範估價："+parts.join(" + ")+"，共 "+n+" 次約 "+total+" 點，餘額 "+pts+" 點"+
+    (total<=pts?"，足夠。":"，不足 "+(total-pts)+" 點，需儲值或改自備 key。")+"（真價格以原版為準）";
+}
+["imgModel","vidModel","ttsModel","pointsRange","genCount"].forEach(function(id){
+  $(id).addEventListener("input",renderCost); $(id).addEventListener("change",renderCost);
+});
+$("testModelBtn").addEventListener("click",function(){
+  var hasKey=$("apiKey").value.trim().length>0;
+  $("testModelOut").textContent=hasKey?
+    "mock：已讀到 key 格式（未真的連線、未儲存）。真連線需原版後端。":
+    "mock：未填 key；若選託管模型則用點數（真連線需原版帳號）。";
+});
+
+/* ---------- 匯出 ---------- */
+function download(name,blob){
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function projectData(){
+  var d=detectPlatform($("linkInput").value);
+  return {
+    format:"popost-showcase-project",version:1,
+    note:"依 Popost README 規格重現的學習展示產出，非原版專案格式",
+    reference:{url:$("linkInput").value.trim(),platform:d&&d.name?d.name:null},
+    topic:$("topicInput").value,audience:$("audienceInput").value,
+    points:points(),cta:$("ctaInput").value,
+    form:mode,type:selectedType,agent:$("agentSelect").value,
+    brief:$("briefOut").textContent,agentCommand:$("agentOut").textContent,
+    slides:slides.map(function(s){var c={};for(var k in s)if(k!=="img")c[k]=s[k];
+      c.hasBackgroundImage=!!s.img;return c;}),
+    layerOrder:layers.map(function(l){return l[0];}),
+    clips:clips,totalDurationSec:totalDur(),
+    models:{image:$("imgModel").value,video:$("vidModel").value,tts:$("ttsModel").value},
+    inspirations:inspirations
+  };
+}
+$("exportJsonBtn").addEventListener("click",function(){
+  download("popost-project.json",new Blob([JSON.stringify(projectData(),null,2)],{type:"application/json"}));
+  toast("專案 JSON 已下載");
+});
+$("exportHtmlBtn").addEventListener("click",function(){
+  var topic=esc($("topicInput").value||"圖文輪播");
+  var body=slides.map(function(s,i){
+    return '<section style="background:linear-gradient(160deg,'+s.bg+','+s.bg2+');color:#fff;border-radius:18px;'+
+      'padding:36px 28px;min-height:420px;display:flex;flex-direction:column;margin:0 auto 18px;max-width:520px">'+
+      '<span style="background:rgba(0,0,0,.35);align-self:flex-start;border-radius:999px;padding:3px 12px;font-size:13px">'+esc(s.badge)+'</span>'+
+      '<h2 style="margin:auto 0 10px;font-size:'+s.size+'px;color:'+s.color+';line-height:1.3">'+esc(s.title)+'</h2>'+
+      '<p style="margin:0">'+esc(s.body)+'</p>'+
+      '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;opacity:.9"><span>'+topic+'</span><span>'+(i+1)+" / "+slides.length+"</span></div></section>";
+  }).join("");
+  var html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'+
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+topic+'</title></head>'+
+    '<body style="font-family:sans-serif;background:#f4f4f6;padding:24px 14px">'+body+"</body></html>";
+  download("popost-carousel.html",new Blob([html],{type:"text/html"}));
+  toast("HTML 已下載");
+});
+function wrapText(ctx,text,x,y,maxW,lineH){
+  var chars=String(text).split(""),line="",yy=y;
+  chars.forEach(function(ch){
+    if(ch==="\n"||ctx.measureText(line+ch).width>maxW){ ctx.fillText(line,x,yy); line=ch==="\n"?"":ch; yy+=lineH; }
+    else line+=ch;
+  });
+  if(line) ctx.fillText(line,x,yy);
+  return yy;
+}
+function exportSlideImage(type){
+  var s=slides[curSlide], W=1080,H=1350,cv=document.createElement("canvas");
+  cv.width=W; cv.height=H; var ctx=cv.getContext("2d");
+  function draw(){
+    var grad=ctx.createLinearGradient(0,0,W,H);
+    grad.addColorStop(0,s.bg); grad.addColorStop(1,s.bg2);
+    ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+    function text(){
+      ctx.fillStyle="rgba(0,0,0,.35)";
+      var bw=ctx.measureText(s.badge).width+120;
+      ctx.beginPath(); ctx.roundRect(64,56,Math.max(bw,180),58,29); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.font="700 34px 'Noto Sans TC',sans-serif";
+      ctx.fillText(s.badge,96,95);
+      ctx.fillStyle=s.color; ctx.font="900 "+Math.round(s.size*2.6)+"px 'Noto Sans TC',sans-serif";
+      var y=wrapText(ctx,s.title,64,560,W-128,Math.round(s.size*2.6*1.3));
+      ctx.fillStyle="#fff"; ctx.font="400 42px 'Noto Sans TC',sans-serif";
+      wrapText(ctx,s.body,64,y+90,W-128,58);
+      ctx.font="400 32px 'Noto Sans TC',sans-serif"; ctx.globalAlpha=.9;
+      ctx.fillText($("topicInput").value||"",64,H-56);
+      var pg=(curSlide+1)+" / "+slides.length;
+      ctx.fillText(pg,W-64-ctx.measureText(pg).width,H-56);
+      ctx.globalAlpha=1;
+      cv.toBlob(function(blob){
+        download("popost-slide-"+(curSlide+1)+(type==="image/png"?".png":".jpg"),blob);
+        toast("第 "+(curSlide+1)+" 頁已匯出 "+(type==="image/png"?"PNG":"JPG")+"（1080×1350）");
+      },type,0.92);
+    }
+    if(s.img){
+      var im=new Image();
+      im.onload=function(){
+        var sc=Math.max(W/im.width,H/im.height);
+        ctx.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);
+        ctx.fillStyle="rgba(0,0,0,.25)"; ctx.fillRect(0,0,W,H); text();
+      };
+      im.onerror=text; im.src=s.img;
+    } else text();
+  }
+  draw();
+}
+$("exportPngBtn").addEventListener("click",function(){exportSlideImage("image/png");});
+$("exportJpgBtn").addEventListener("click",function(){exportSlideImage("image/jpeg");});
+$("exportPngBtn2").addEventListener("click",function(){exportSlideImage("image/png");});
+$("exportJpgBtn2").addEventListener("click",function(){exportSlideImage("image/jpeg");});
+
+/* ---------- 覆蓋清單 ---------- */
+var COVERAGE=[
+  ["貼 10+ 平台連結重製","已做","14 平台網域自動辨識；真抓取解析原內容 blocked（需原版後端）"],
+  ["影片七類 / 輪播結構","已做","AI 主播、創意廣告、產品宣傳、動態設計、帶貨、動畫、解說 + 5 種輪播結構，產生 brief 並套用編輯器"],
+  ["結構分析（鉤子/結構/節奏/鏡頭）","mock","面板與分數為示範分析，不解析真連結"],
+  ["200+ 模板","子集","收錄 18 個示範模板，搜尋、分類、套用真能操作"],
+  ["20+ AI agent Skill","mock","可選 agent 並產生指令文字；真執行需安裝原版 Skill"],
+  ["Post to code 可編輯專案","已做","專案 JSON 下載，含投影片、時間軸、brief、指令"],
+  ["圖文 canvas 編輯器","已做","文案、背景圖、字體顏色與字級、圖層排序、投影片增刪排序、即時預覽"],
+  ["影片 Studio","已做","片段文字、字幕、時長、類型、排序、模擬播放與比例切換"],
+  ["匯出 PNG / JPG / HTML","已做","真下載：PNG/JPG 1080×1350、單檔 HTML"],
+  ["匯出 MP4","blocked","真渲染需原版後端 + FFmpeg + 模型"],
+  ["剪映 / CapCut 草稿","blocked","草稿格式需原版程式產生，不偽造"],
+  ["My Inspirations 收藏","已做","收藏、刪除、一鍵帶回工作台（只存本分頁）"],
+  ["本地影片/圖片/截圖素材","已做","上傳即預覽，圖片可設為投影片背景"],
+  ["無參考用模板開始","已做","不貼連結直接套模板"],
+  ["自備 API key / 託管點數","mock","設定介面與示範估價；真扣點與連線需帳號"],
+  ["安裝指令與系統需求","已做","npm install -g popost && popost install、Node/FFmpeg/Chrome 需求照原版列出"],
+  ["授權條款","已做","Apache-2.0 附加條款摘要：自用/接案/單一組織可，SaaS/轉售需 CLIPCAT AI LTD 書面授權，產出歸使用者"]
+];
+var PILL={"已做":"done","子集":"sub","mock":"mock","blocked":"blocked"};
+$("covBody").innerHTML=COVERAGE.map(function(r){
+  return "<tr><td>"+esc(r[0])+'</td><td><span class="pill '+PILL[r[1]]+'">'+r[1]+"</span></td><td>"+esc(r[2])+"</td></tr>";
+}).join("");
+
+/* ---------- 初始化 ---------- */
+refreshDetect(); renderTypes(); renderAnalysis(); renderSlide(); renderStudio();
+renderTplChips(); renderTemplates(); renderInspo(); renderCost();
+</script>
+</body>
+</html>
